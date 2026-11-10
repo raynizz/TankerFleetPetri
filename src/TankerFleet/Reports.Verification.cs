@@ -26,6 +26,8 @@ public static partial class Reports
             new("Очищення 300 тб/добу", b with { RefineRateTbPerDay = 300 }),
             new("Розвантаження 600 тб/добу", b with { UnloadRateTbPerDay = 600 }),
             new("Навантаження 1 доба", b with { LoadingMinDays = 0.9, LoadingMaxDays = 1.1 }),
+            new("Рейс із вантажем 7 діб", b with { LoadedTripMeanDays = 7 }),
+            new("Рейс без вантажу 6 діб", b with { EmptyTripMeanDays = 6 }),
             new("Без розкиду часу рейсів", b with { LoadedTripSigmaDays = 0, EmptyTripSigmaDays = 0 }),
         ];
 
