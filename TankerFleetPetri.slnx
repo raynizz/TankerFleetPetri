@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PetriSim/PetriSim.csproj" />
+    <Project Path="src/TankerFleet/TankerFleet.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TankerFleet.Tests/TankerFleet.Tests.csproj" />
+  </Folder>
+</Solution>
