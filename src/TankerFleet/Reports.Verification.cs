@@ -27,7 +27,6 @@ public static partial class Reports
             new("Розвантаження 600 тб/добу", b with { UnloadRateTbPerDay = 600 }),
             new("Навантаження 1 доба", b with { LoadingMinDays = 0.9, LoadingMaxDays = 1.1 }),
             new("Без розкиду часу рейсів", b with { LoadedTripSigmaDays = 0, EmptyTripSigmaDays = 0 }),
-            new("Порція 0,5 тб", b with { PortionTb = 0.5 }),
         ];
 
         var settings = new RunSettings(WarmUpHours: 100 * Day, ObservationHours: 1000 * Day);

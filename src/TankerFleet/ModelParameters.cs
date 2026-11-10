@@ -12,7 +12,7 @@ public sealed record ModelParameters
     public int FleetSize { get; init; } = 15;
 
     /// <summary>Об'єм порції нафти, якій відповідає один маркер, тб.</summary>
-    public double PortionTb { get; init; } = 2.5;
+    public double PortionTb { get; init; } = 0.25;
 
     /// <summary>Номінальна вантажність танкера, тб.</summary>
     public double TankerCapacityTb { get; init; } = 150;

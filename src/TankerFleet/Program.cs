@@ -19,6 +19,8 @@ switch (command)
     case "sweep": Reports.FleetSweep(outputDir); break;
     case "anova": Reports.Anova(outputDir); break;
     case "laws": Reports.Laws(outputDir); break;
+    case "portion": Reports.PortionSensitivity(outputDir); break;
+    case "net": Reports.NetDescription(outputDir); break;
     case "proposals": Reports.Proposals(outputDir); break;
     default:
         Console.Error.WriteLine($"Невідома команда: {command}");
