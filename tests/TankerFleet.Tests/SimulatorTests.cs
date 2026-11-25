@@ -121,4 +121,18 @@ public class SimulatorTests
         simulator.Run(10);
         Assert.Equal(5, measured, precision: 9);
     }
+
+    [Fact]
+    public void NegativeDelayStopsSimulation()
+    {
+        var net = new PetriNet();
+        Place source = net.AddPlace("A", 1);
+        Place target = net.AddPlace("B");
+        net.AddTransition("T", new FixedDelay(-1)).Input(source).Output(target);
+        var simulator = new Simulator(net, seed: 1);
+
+        var error = Assert.Throws<NegativeDelayException>(() => simulator.Run(10));
+        Assert.Equal("T", error.Transition);
+        Assert.Equal(0, target.Tokens);
+    }
 }

@@ -8,14 +8,37 @@ public class TankerFleetModelTests
     public void TankersAndStorageVolumeAreConserved()
     {
         var parameters = new ModelParameters();
-        var model = new TankerFleetModel(parameters, seed: 5);
-        for (int day = 1; day <= 400; day++)
+        Experiment.WithRestarts(5, seed =>
         {
-            model.Run(day * Day + 0.05);
-            Assert.Equal(parameters.FleetSize, model.TankersInNet);
-            Assert.Equal(parameters.StorageCapacityPortions, model.Storage.Tokens + model.FreeVolume.Tokens);
-            Assert.InRange(model.Storage.Tokens, 0, parameters.StorageCapacityPortions);
-        }
+            var model = new TankerFleetModel(parameters, seed);
+            for (int day = 1; day <= 400; day++)
+            {
+                model.Run(day * Day + 0.05);
+                Assert.Equal(parameters.FleetSize, model.TankersInNet);
+                Assert.Equal(parameters.StorageCapacityPortions, model.Storage.Tokens + model.FreeVolume.Tokens);
+                Assert.InRange(model.Storage.Tokens, 0, parameters.StorageCapacityPortions);
+            }
+
+            return true;
+        });
+    }
+
+    /// <summary>
+    /// Прогін, припинений через від'ємний час рейсу, замінюється прогоном з іншим початковим
+    /// значенням генератора, і результат усе одно отримується.
+    /// </summary>
+    [Fact]
+    public void AbortedRunIsReplacedByAnotherSeed()
+    {
+        var parameters = new ModelParameters { LoadedTripSigmaDays = 4 };
+        var settings = new RunSettings(WarmUpHours: 0, ObservationHours: 10 * Day);
+        long abortedBefore = Experiment.AbortedRuns;
+
+        RunResult[] results = Experiment.Replicate(parameters, settings, runs: 20, baseSeed: 40);
+
+        Assert.Equal(20, results.Length);
+        Assert.All(results, r => Assert.True(r.TankersUnloaded > 0));
+        Assert.True(Experiment.AbortedRuns > abortedBefore);
     }
 
     [Fact]

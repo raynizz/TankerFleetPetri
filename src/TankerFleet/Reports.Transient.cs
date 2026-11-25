@@ -17,13 +17,18 @@ public static partial class Reports
 
         Parallel.For(0, runs, run =>
         {
-            var model = new TankerFleetModel(new ModelParameters(), seed: 100 + run);
-            for (int k = 0; k < points; k++)
+            Experiment.WithRestarts(100 + run, seed =>
             {
-                model.Run((k + 1) * step);
-                wait[run, k] = model.WaitingTime.Mean;
-                queue[run, k] = model.UnloadQueue.Stat.Mean;
-            }
+                var model = new TankerFleetModel(new ModelParameters(), seed);
+                for (int k = 0; k < points; k++)
+                {
+                    model.Run((k + 1) * step);
+                    wait[run, k] = model.WaitingTime.Mean;
+                    queue[run, k] = model.UnloadQueue.Stat.Mean;
+                }
+
+                return true;
+            });
         });
 
         using var csv = new StreamWriter(Path.Combine(outputDir, "transient.csv"));

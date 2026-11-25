@@ -27,9 +27,13 @@ public static partial class Reports
 
         Parallel.For(0, observations, i =>
         {
-            var model = new TankerFleetModel(parameters, seed: 7000 + i);
-            // момент спостереження зсувається в межах доби, щоб охопити добовий цикл роботи доку
-            model.Run(Standard.WarmUpHours + i % 24);
+            TankerFleetModel model = Experiment.WithRestarts(7000 + i, seed =>
+            {
+                var m = new TankerFleetModel(parameters, seed);
+                // момент спостереження зсувається в межах доби, щоб охопити добовий цикл роботи доку
+                m.Run(Standard.WarmUpHours + i % 24);
+                return m;
+            });
             storage[i] = model.StorageVolume.Value();
             queue[i] = model.UnloadQueue.Tokens;
             trip[i] = model.RoundTripTime.Values[^1];

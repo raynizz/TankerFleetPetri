@@ -27,4 +27,10 @@ switch (command)
         return 1;
 }
 
+// Облік прогонів, припинених через від'ємну затримку в переході
+string aborts = $"Прогонів завершено: {Experiment.CompletedRuns}; припинено через від'ємну затримку " +
+                $"й замінено: {Experiment.AbortedRuns}";
+Console.WriteLine(aborts);
+File.WriteAllText(Path.Combine(outputDir, $"aborts-{command}.txt"), aborts + Environment.NewLine);
+
 return 0;

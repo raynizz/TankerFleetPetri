@@ -75,7 +75,13 @@ public static partial class Reports
     private static void CheckInvariants()
     {
         var p = new ModelParameters();
-        var model = new TankerFleetModel(p, seed: 7);
+        long checks = Experiment.WithRestarts(7, seed => CheckInvariants(p, seed));
+        Console.WriteLine($"Інваріанти мережі перевірено {checks} разів – порушень немає.");
+    }
+
+    private static long CheckInvariants(ModelParameters p, int seed)
+    {
+        var model = new TankerFleetModel(p, seed);
         long checks = 0;
         Action<double, double>? sampling = model.Simulator.Advancing;
         model.Simulator.Advancing = (from, to) =>
@@ -98,6 +104,6 @@ public static partial class Reports
                 throw new InvalidOperationException($"Порушено інваріант мережі в момент t = {from}.");
         };
         model.Run(1000 * Day);
-        Console.WriteLine($"Інваріанти мережі перевірено {checks} разів – порушень немає.");
+        return checks;
     }
 }

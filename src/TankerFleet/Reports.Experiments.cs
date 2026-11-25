@@ -3,10 +3,10 @@ namespace TankerFleet;
 public static partial class Reports
 {
     /// <summary>Умови одного експерименту, визначені дослідженням перехідного періоду.</summary>
-    public static readonly RunSettings Standard = new(WarmUpHours: 6_000, ObservationHours: 24_000);
+    public static readonly RunSettings Standard = new(WarmUpHours: 14_000, ObservationHours: 24_000);
 
     /// <summary>Кількість прогонів, визначена командою <c>runs</c>.</summary>
-    public const int StandardRuns = 22;
+    public const int StandardRuns = 26;
 
     private const double Beta = 0.95;
 

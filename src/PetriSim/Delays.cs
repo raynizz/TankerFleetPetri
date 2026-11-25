@@ -25,22 +25,18 @@ public sealed record UniformDelay(double Min, double Max) : IDelay
 }
 
 /// <summary>
-/// Нормальний розподіл із середнім Mean та відхиленням Sigma, зрізаний нулем:
-/// від'ємні значення відкидаються й генеруються повторно, бо затримка не може бути від'ємною.
+/// Нормальний розподіл із середнім Mean та відхиленням Sigma. Значення не обмежується:
+/// від'ємну затримку виявляє алгоритм імітації й припиняє імітацію.
 /// </summary>
 public sealed record NormalDelay(double Mean, double Sigma) : IDelay
 {
     public double Next(Random rng)
     {
-        while (true)
-        {
-            // перетворення Бокса – Мюллера
-            double u1 = 1.0 - rng.NextDouble();
-            double u2 = rng.NextDouble();
-            double z = Math.Sqrt(-2.0 * Math.Log(u1)) * Math.Cos(2.0 * Math.PI * u2);
-            double value = Mean + Sigma * z;
-            if (value >= 0) return value;
-        }
+        // перетворення Бокса – Мюллера
+        double u1 = 1.0 - rng.NextDouble();
+        double u2 = rng.NextDouble();
+        double z = Math.Sqrt(-2.0 * Math.Log(u1)) * Math.Cos(2.0 * Math.PI * u2);
+        return Mean + Sigma * z;
     }
 
     public string Notation => $"norm({Format.Number(Mean)}, {Format.Number(Sigma)})";

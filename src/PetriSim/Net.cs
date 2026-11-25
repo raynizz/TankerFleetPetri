@@ -150,7 +150,11 @@ public sealed class Transition
                     marker = arc.Place.Dequeue();
         }
 
-        double exitTime = now + Delay.Next(rng);
+        // Від'ємна затримка означала б вихід маркерів у минулому, тому імітація припиняється.
+        double delay = Delay.Next(rng);
+        if (delay < 0) throw new NegativeDelayException(Name, delay, now);
+
+        double exitTime = now + delay;
         _channels.Enqueue(marker, exitTime);
         Entries++;
         Entered?.Invoke(now, marker);

@@ -35,7 +35,15 @@ public static partial class Reports
     /// <summary>Протокол подій перших двох діб і однієї доби усталеного режиму.</summary>
     public static void Protocol(string outputDir)
     {
-        var model = new TankerFleetModel(new ModelParameters(), seed: 1);
+        // Протокол пишеться під час імітації, тому спроба, припинена через від'ємну затримку,
+        // перезаписує файл з початку.
+        Experiment.WithRestarts(1, seed => WriteProtocol(outputDir, seed));
+        Console.WriteLine($"Протокол записано: {Path.Combine(outputDir, "protocol.txt")}");
+    }
+
+    private static bool WriteProtocol(string outputDir, int seed)
+    {
+        var model = new TankerFleetModel(new ModelParameters(), seed);
         using var writer = new StreamWriter(Path.Combine(outputDir, "protocol.txt"));
         writer.WriteLine("Порядок позицій у рядку маркірування:");
         for (int i = 0; i < model.Net.Places.Count; i++)
@@ -51,7 +59,7 @@ public static partial class Reports
         writer.WriteLine();
         model.Simulator.Protocol = writer;
         model.Run(61 * Day);
-        Console.WriteLine($"Протокол записано: {Path.Combine(outputDir, "protocol.txt")}");
+        return true;
     }
 
     public static void PrintResult(TextWriter output, RunResult r)
